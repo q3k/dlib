@@ -233,7 +233,6 @@ macro_rules! link_external_library(
         $(functions: $(fn $fname: ident($($farg: ty),*) -> $fret:ty),+,)|*
         $(varargs: $(fn $vname: ident($($vargs: ty),+) -> $vret: ty),+,)|*
     ) => (
-        #[link(name = $link)]
         extern "C" {
             $($(
                 pub static $sname: $stype;
